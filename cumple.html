@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Cumpleaños Sorangelis</title>
+
+<style>
+
+html,body{
+margin:0;
+height:100%;
+font-family:Segoe UI;
+text-align:center;
+color:white;
+overflow:hidden;
+}
+
+/* fondo carrusel */
+
+.fondo{
+position:fixed;
+top:0;
+left:0;
+width:100vw;
+height:100vh;
+z-index:-2;
+}
+
+.fondo img{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:0;
+transition:opacity 2s;
+}
+
+.fondo img.active{
+opacity:1;
+}
+
+/* capa oscura */
+
+body::after{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.45);
+z-index:-1;
+}
+
+/* titulo */
+
+header{
+font-size:50px;
+margin-top:20px;
+text-shadow:0 0 20px black;
+}
+
+.sub{
+font-size:22px;
+}
+
+/* regalo */
+
+#regalo{
+font-size:120px;
+cursor:pointer;
+margin-top:60px;
+transition:.4s;
+}
+
+#regalo:hover{
+transform:scale(1.2);
+}
+
+/* contenido */
+
+#contenido{
+display:none;
+padding:20px;
+}
+
+/* contenedor */
+
+.contenedor{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:60px;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+/* carta */
+
+.carta{
+width:420px;
+background:rgba(0,0,0,0.6);
+padding:25px;
+border-radius:20px;
+font-size:22px;
+box-shadow:0 0 25px rgba(0,0,0,.7);
+}
+
+/* foto grande */
+
+.marco{
+display:none;
+border:10px solid white;
+padding:10px;
+border-radius:20px;
+animation:zoom 1s ease;
+position:relative;
+}
+
+#foto{
+width:600px;
+max-width:90vw;
+border-radius:20px;
+box-shadow:0 0 40px black;
+}
+
+@keyframes zoom{
+from{transform:scale(.3);opacity:0}
+to{transform:scale(1);opacity:1}
+}
+
+/* corazones */
+
+.corazon{
+position:absolute;
+color:#ff2d55;
+animation:subir 3s linear forwards;
+}
+
+@keyframes subir{
+0%{transform:translateY(0);opacity:1}
+100%{transform:translateY(-200px);opacity:0}
+}
+
+/* pastel */
+
+#pastel{
+font-size:80px;
+cursor:pointer;
+margin-top:30px;
+}
+
+.velas{
+font-size:30px;
+}
+
+/* romantico */
+
+.romantico{
+font-size:60px;
+margin-top:20px;
+animation:latido 1s infinite;
+}
+
+@keyframes latido{
+0%{transform:scale(1)}
+50%{transform:scale(1.2)}
+100%{transform:scale(1)}
+}
+
+/* rosas globos */
+
+.decoracion{
+position:absolute;
+animation:flotar linear infinite;
+}
+
+@keyframes flotar{
+0%{transform:translateY(110vh)}
+100%{transform:translateY(-120vh)}
+}
+
+/* boton subir */
+
+.botonSubir{
+display:inline-block;
+margin-top:20px;
+padding:12px 25px;
+background:#ff3d6d;
+color:white;
+font-size:20px;
+border-radius:12px;
+cursor:pointer;
+transition:.3s;
+}
+
+.botonSubir:hover{
+background:#ff1e54;
+transform:scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="fondo">
+<img src="https://images.unsplash.com/photo-1513151233558-d860c5398176" class="active">
+<img src="https://images.unsplash.com/photo-1464349153735-7db50ed83c84">
+<img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92">
+<img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30">
+</div>
+
+<header>🎉 FELIZ CUMPLEAÑOS SORANGELIS 🎉</header>
+<div class="sub">❤️ De Jhon para Sorangelis ❤️</div>
+
+<div id="regalo">🎁</div>
+
+<div id="contenido">
+
+<h2>Hoy celebramos tu vida</h2>
+
+<div class="contenedor">
+
+<div class="carta" id="texto"></div>
+
+<div class="marco" id="marco">
+<img id="foto">
+</div>
+
+</div>
+
+<div id="pastel">
+🎂
+<div class="velas" id="velas">🕯️🕯️🕯️</div>
+</div>
+
+<label for="subir" class="botonSubir">📸 Cargar una imagen</label>
+<input type="file" id="subir" hidden>
+
+<div class="romantico">💍💖</div>
+
+</div>
+
+<iframe id="musica"
+width="0"
+height="0"
+src=""
+allow="autoplay">
+</iframe>
+
+<script>
+
+/* musica */
+
+function iniciarMusica(){
+document.getElementById("musica").src=
+"https://www.youtube.com/embed/wPQj5VwG9XY?autoplay=1&loop=1&playlist=wPQj5VwG9XY";
+}
+
+/* abrir regalo */
+
+const regalo=document.getElementById("regalo");
+const contenido=document.getElementById("contenido");
+
+regalo.onclick=function(){
+
+regalo.style.display="none";
+contenido.style.display="block";
+
+iniciarMusica();
+maquina();
+decoracion();
+fuegos();
+
+}
+
+/* mensaje */
+
+const texto=document.getElementById("texto");
+
+const mensaje="Sorangelis, hoy celebramos tu vida y lo maravillosa que eres. Que este nuevo año esté lleno de amor, felicidad y sueños cumplidos. Gracias por existir y por iluminar el mundo con tu sonrisa. ¡Feliz cumpleaños! ❤️";
+
+function maquina(){
+
+let i=0;
+
+function escribir(){
+
+if(i<mensaje.length){
+texto.innerHTML+=mensaje.charAt(i);
+i++;
+setTimeout(escribir,40);
+}
+
+}
+
+escribir();
+
+}
+
+/* velas */
+
+document.getElementById("pastel").onclick=function(){
+document.getElementById("velas").innerHTML="💨💨💨";
+}
+
+/* subir foto */
+
+const subir=document.getElementById("subir");
+const foto=document.getElementById("foto");
+const marco=document.getElementById("marco");
+
+subir.addEventListener("change",function(){
+
+const archivo=this.files[0];
+const lector=new FileReader();
+
+lector.onload=function(e){
+
+foto.src=e.target.result;
+marco.style.display="block";
+corazones();
+
+}
+
+lector.readAsDataURL(archivo);
+
+})
+
+/* corazones */
+
+function corazones(){
+
+for(let i=0;i<20;i++){
+
+let c=document.createElement("div");
+
+c.className="corazon";
+c.innerHTML="💖";
+
+c.style.left=Math.random()*100+"%";
+c.style.top="80%";
+c.style.fontSize=(20+Math.random()*30)+"px";
+
+document.getElementById("marco").appendChild(c);
+
+setTimeout(()=>c.remove(),3000);
+
+}
+
+}
+
+/* rosas globos */
+
+function decoracion(){
+
+const emojis=["🌹","💖","🎈","✨"];
+
+for(let i=0;i<80;i++){
+
+let e=document.createElement("div");
+
+e.className="decoracion";
+e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+e.style.left=Math.random()*100+"vw";
+e.style.fontSize=(20+Math.random()*40)+"px";
+e.style.animationDuration=(4+Math.random()*6)+"s";
+
+document.body.appendChild(e);
+
+}
+
+}
+
+/* fuegos */
+
+function fuegos(){
+
+setInterval(()=>{
+
+let f=document.createElement("div");
+
+f.innerHTML="🎆";
+f.style.position="absolute";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*70+"vh";
+f.style.fontSize="60px";
+
+document.body.appendChild(f);
+
+setTimeout(()=>f.remove(),1000);
+
+},900);
+
+}
+
+/* carrusel fondo */
+
+let index=0;
+const imgs=document.querySelectorAll(".fondo img");
+
+setInterval(()=>{
+
+imgs[index].classList.remove("active");
+index=(index+1)%imgs.length;
+imgs[index].classList.add("active");
+
+},5000);
+
+</script>
+
+</body>
+</html>
